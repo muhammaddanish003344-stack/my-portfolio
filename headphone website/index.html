@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio — Attractive & Modern</title>
+  <meta name="description" content="A clean, modern, and fully responsive portfolio template with smooth scrolling, animations, and dark mode." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.9L18.18 22 12 18.77 5.82 22 7 14.17l-5-4.9 6.91-1.01L12 2z"/></svg>
+  <style>
+    :root{
+      --bg: #0f1221;
+      --surface: #141832;
+      --text: #f4f4f4;
+      --muted: #b9bde6;
+      --primary: #6c8cff; /* soft blue */
+      --primary-2: #8a6cff; /* purple accent */
+      --card: #12162d;
+      --shadow: 0 10px 30px rgb(0 0 0 / 28%);
+      --radius: 18px;
+      --pad-x: clamp(16px, 6vw, 72px); /* both sides padding */
+    }
+    /* Light mode variables */
+    body.light{
+      --bg: #f6f8ff;
+      --surface: #ffffff;
+      --text: #0f1221;
+      --muted: #4b4f6e;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgb(20 30 60 / 12%);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 100% -20%, #4b4f6e22, transparent 60%),
+                  radial-gradient(900px 600px at -20% 100%, #6c8cff1a, transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    /* ====== Navbar ====== */
+    .nav-wrap{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 90%, transparent);
+      border-bottom: 1px solid #ffffff12;
+    }
+    nav{
+      max-width:1200px; margin-inline:auto; padding:14px var(--pad-x);
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+    .logo-circle{
+      width:36px; height:36px; border-radius:12px; /* no blue box around logo */
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display:grid; place-items:center; box-shadow: var(--shadow);
+    }
+    .logo-circle svg{width:20px; height:20px; fill:white}
+    .brand-name{font-weight:800; letter-spacing:0.3px; color:var(--text)}
+
+    .nav-links{display:flex; align-items:center; gap:22px}
+    .nav-links a{
+      color:var(--muted); text-decoration:none; font-weight:500; letter-spacing:0.2px;
+      padding:10px 12px; border-radius:12px; transition: .25s ease;
+    }
+    .nav-links a:hover{color:var(--text); background:#ffffff10}
+
+    .cta-btn{
+      border:none; cursor:pointer; font-weight:600; letter-spacing:0.2px;
+      padding:10px 16px; border-radius:14px; 
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:white; box-shadow:var(--shadow);
+      
+    }
+
+    .toggle, .menu{display:flex; gap:10px; align-items:center}
+    .toggle button{
+      all:unset; cursor:pointer; padding:8px 10px; border-radius:12px; color:var(--text);
+    }
+    .toggle button:hover{background:#ffffff13}
+
+    .hamburger{display:none}
+    .hamburger button{all:unset; cursor:pointer; padding:10px; border-radius:12px}
+    .hamburger button:hover{background:#ffffff13}
+
+    @media (max-width: 900px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .mobile-menu{display:none; position:absolute; inset-inline:var(--pad-x); top:64px; border:1px solid #ffffff18; border-radius:16px; background:var(--surface); box-shadow:var(--shadow)}
+      .mobile-menu a{display:block; padding:14px 16px; color:var(--muted); text-decoration:none}
+      .mobile-menu a:hover{background:#ffffff0d; color:var(--text)}
+    }
+
+    /* ====== Sections ====== */
+    section{max-width:1200px; margin-inline:auto; padding:80px var(--pad-x)}
+    .eyebrow{display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--text); background:#ffffff15}
+
+    /* Hero */
+    .hero{display:grid; gap:24px; grid-template-columns: 1.2fr 1fr; align-items:center}
+    .hero h1{font-size: clamp(32px, 4.5vw, 64px); line-height:1.05; margin:6px 0}
+    .hero p{color:var(--muted); font-size: clamp(14px, 1.6vw, 18px)}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+    .ghost{background:#ffffff10; color:var(--text)}
+
+    .hero .image{
+      position:relative; aspect-ratio: 4/3; border-radius: var(--radius); overflow:hidden;
+      box-shadow: var(--shadow); border:1px solid #ffffff18;
+    }
+    .hero .image img{width:100%; height:100%; object-fit:cover}
+    .float-card{
+      position:absolute; right:10px; bottom:12px; background:var(--card); border:1px solid #ffffff18; box-shadow: var(--shadow);
+      padding:12px 14px; border-radius:14px; display:flex; align-items:center; gap:10px; font-weight:600;
+    }
+    .ping{width:10px; height:10px; border-radius:50%; background: #2cffb6; box-shadow:0 0 0 6px #2cffb622}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:40px}
+    }
+
+    /* About */
+    .about{display:grid; grid-template-columns: 1fr 1.2fr; gap:28px; align-items:center}
+    .about .card{background:var(--card); border:1px solid #ffffff18; border-radius:var(--radius); padding:24px; box-shadow: var(--shadow)}
+    .about img{width:100%; border-radius:var(--radius); border:1px solid #ffffff18; box-shadow: var(--shadow)}
+    @media (max-width: 900px){.about{grid-template-columns:1fr}}
+
+    /* Skills */
+    .skills-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px}
+    .skill{background:var(--card); border:1px solid #ffffff18; border-radius:16px; padding:18px; box-shadow: var(--shadow)}
+    .bar{height:10px; background:#ffffff14; border-radius:999px; overflow:hidden}
+    .bar > span{display:block; height:100%; background: linear-gradient(90deg, var(--primary), var(--primary-2))}
+    @media (max-width: 900px){.skills-grid{grid-template-columns:1fr 1fr}} 
+    @media (max-width: 600px){.skills-grid{grid-template-columns:1fr}}
+
+    /* Services */
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{
+      background:var(--card); border:1px solid #ffffff18; border-radius:var(--radius); padding:22px; box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease; position:relative; overflow:hidden
+    }
+    .card::after{content:""; position:absolute; inset: -20%; background: radial-gradient(300px 120px at var(--mx, 50%) var(--my, 50%), #6c8cff33, transparent 40%); pointer-events:none}
+    .card:hover{transform: translateY(-4px)}
+    .card h3{margin:6px 0 8px}
+    .card p{color:var(--muted)}
+
+    /* Portfolio Grid */
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .project{
+      border-radius:16px; overflow:hidden; border:1px solid #ffffff18; background: #0c1026; position:relative; box-shadow: var(--shadow);
+    }
+    .project img{width:100%; height:220px; object-fit:cover; display:block; filter:saturate(1.05)}
+    .project .info{position:absolute; inset: auto 0 0 0; padding:16px; background: linear-gradient(180deg, transparent, #0008 30%, #0009 60%, #000c); color:#f3f5ff}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .chip{font-size:12px; padding:6px 10px; border-radius:999px; background:#ffffff18; border:1px solid #ffffff2a}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 600px){.grid{grid-template-columns:1fr}}
+
+    /* Testimonials */
+    .slider{position:relative}
+    .slides{display:flex; gap:16px; overflow:hidden}
+    .testimonial{min-width:100%; background:var(--card); border:1px solid #ffffff18; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+    .slider-controls{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
+    .dot{width:10px; height:10px; border-radius:50%; background:#ffffff20; border:none}
+    .dot.active{background:linear-gradient(135deg, var(--primary), var(--primary-2))}
+
+    /* Contact */
+    form{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    form input, form textarea{
+      background:var(--surface); color:var(--text); border:1px solid #ffffff18; border-radius:14px; padding:12px 14px; outline:none
+    }
+    form textarea{grid-column:1 / -1; min-height:120px}
+    form button{justify-self:start}
+    @media (max-width: 700px){form{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{max-width:1200px; margin-inline:auto; padding:28px var(--pad-x) 60px; display:flex; align-items:center; justify-content:space-between; gap:16px; color:var(--muted)}
+    .socials{display:flex; gap:12px}
+    .socials a{display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:#ffffff10; color:var(--text); text-decoration:none}
+
+    /* Reveal Animations */
+    [data-reveal]{opacity:0; transform: translateY(18px); transition: .6s ease}
+    [data-reveal].visible{opacity:1; transform:none}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="nav-wrap">
+    <nav>
+      <a href="#" class="brand" aria-label="Home">
+        <span class="logo-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.9L18.18 22 12 18.77 5.82 22 7 14.17l-5-4.9 6.91-1.01L12 2z"/></svg>
+        </span>
+        <span class="brand-name">Danish • Portfolio</span>
+      </a>
+
+      <div class="nav-links" role="navigation" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="menu">
+        <div class="toggle">
+          <button id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+            🌙
+          </button>
+          <a class="cta-btn" href="#contact">Hire Me</a>
+        </div>
+        <div class="hamburger">
+          <button id="menuBtn" title="Menu" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu" role="navigation" aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow" data-reveal>Web Developer • UI/UX • Editor</span>
+      <h1 data-reveal style="transition-delay:.06s">Hi, I’m <span style="background: linear-gradient(90deg, var(--primary), var(--primary-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Muhammad Danish</span><br/>I build beautiful, fast websites.</h1>
+      <p data-reveal style="transition-delay:.12s">I craft responsive, SEO-friendly websites and modern web apps with clean code and delightful micro‑interactions. Let's turn your idea into a polished product.</p>
+      <div class="hero-cta" data-reveal style="transition-delay:.18s">
+        <a href="#work" class="cta-btn">View Projects</a>
+        <a href="#contact" class="cta-btn ghost">Let’s Talk</a>
+      </div>
+    </div>
+    <div class="image" data-reveal style="transition-delay:.2s">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="Developer workspace with code on screen"/>
+      <div class="float-card"><span class="ping"></span> Available for Freelance</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div data-reveal>
+      <img alt="Profile" src="https://themenectar.com/img/demo-media/saas/sass-guy.webp" />
+    </div>
+    <div class="card" data-reveal style="transition-delay:.06s">
+      <h2>About Me</h2>
+      <p>I'm a self‑taught web developer specializing in creating cool, conversion‑focused websites for small businesses and creators. I love working with HTML, CSS, JavaScript, and WordPress/Elementor to deliver fast results.</p>
+      <p>When not coding, I design YouTube/CapCut visuals and optimize site performance with clean, scalable components.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px">
+        <a class="cta-btn" href="#work">My Work</a>
+        <a class="cta-btn ghost" href="#" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <span class="eyebrow" data-reveal>Skills</span>
+    <h2 data-reveal style="margin:8px 0 16px">What I Do Best</h2>
+    <div class="skills-grid">
+      <div class="skill" data-reveal>
+        <strong>HTML5 & CSS3</strong>
+        <div class="bar" aria-label="HTML CSS skill"><span style="width:95%"></span></div>
+      </div>
+      <div class="skill" data-reveal style="transition-delay:.05s">
+        <strong>JavaScript</strong>
+        <div class="bar"><span style="width:85%"></span></div>
+      </div>
+      <div class="skill" data-reveal style="transition-delay:.1s">
+        <strong>Responsive Design</strong>
+        <div class="bar"><span style="width:92%"></span></div>
+      </div>
+      <div class="skill" data-reveal>
+        <strong>WordPress & Elementor</strong>
+        <div class="bar"><span style="width:88%"></span></div>
+      </div>
+      <div class="skill" data-reveal style="transition-delay:.05s">
+        <strong>SEO Basics</strong>
+        <div class="bar"><span style="width:78%"></span></div>
+      </div>
+      <div class="skill" data-reveal style="transition-delay:.1s">
+        <strong>CapCut / Video Editing</strong>
+        <div class="bar"><span style="width:80%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <span class="eyebrow" data-reveal>Services</span>
+    <h2 data-reveal style="margin:8px 0 16px">How I Can Help You</h2>
+    <div class="cards">
+      <div class="card" data-reveal>
+        <h3>Website Design</h3>
+        <p>Modern, mobile‑first designs with smooth UX and brand‑consistent visuals.</p>
+      </div>
+      <div class="card" data-reveal style="transition-delay:.06s">
+        <h3>Development</h3>
+        <p>Clean, maintainable HTML/CSS/JS or WordPress builds optimized for speed.</p>
+      </div>
+      <div class="card" data-reveal style="transition-delay:.12s">
+        <h3>Landing Pages</h3>
+        <p>High‑converting pages with clear copy, CTA, and analytics setup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO -->
+  <section id="work">
+    <span class="eyebrow" data-reveal>Portfolio</span>
+    <h2 data-reveal style="margin:8px 0 16px">Featured Projects</h2>
+    <div class="grid">
+      <a class="project" href="#" target="_blank" data-reveal>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Dashboard UI"/>
+        <div class="info">
+          <strong>SaaS Dashboard</strong>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span>
+          </div>
+        </div>
+      </a>
+      <a class="project" href="#" target="_blank" data-reveal style="transition-delay:.06s">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1200&auto=format&fit=crop" alt="Business landing page"/>
+        <div class="info">
+          <strong>Business Landing</strong>
+          <div class="chips">
+            <span class="chip">WordPress</span><span class="chip">Elementor</span>
+          </div>
+        </div>
+      </a>
+      <a class="project" href="#" target="_blank" data-reveal style="transition-delay:.12s">
+        <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="E‑commerce mockup"/>
+        <div class="info">
+          <strong>E‑commerce UI</strong>
+          <div class="chips">
+            <span class="chip">Figma</span><span class="chip">Prototype</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <span class="eyebrow" data-reveal>Testimonials</span>
+    <h2 data-reveal style="margin:8px 0 16px">What Clients Say</h2>
+    <div class="slider" data-reveal>
+      <div class="slides" id="slides">
+        <div class="testimonial">
+          <p>“Danish delivered a lightning‑fast site with a premium look. Communication was smooth and deadlines were met.”</p>
+          <p style="color:var(--muted)">— Sarah, Small‑Biz Owner</p>
+        </div>
+        <div class="testimonial">
+          <p>“Amazing attention to detail. The landing page boosted our conversions by 34% in the first month.”</p>
+          <p style="color:var(--muted)">— Ali, Marketing Lead</p>
+        </div>
+        <div class="testimonial">
+          <p>“From design to deployment, everything felt effortless. Highly recommended!”</p>
+          <p style="color:var(--muted)">— Ayesha, Creator</p>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+        <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <span class="eyebrow" data-reveal>Contact</span>
+    <h2 data-reveal style="margin:8px 0 16px">Let’s Build Something Great</h2>
+    <form action="https://formspree.io/f/your-id" method="POST" data-reveal>
+      <input required type="text" name="name" placeholder="Your Name" />
+      <input required type="email" name="email" placeholder="Email Address" />
+      <textarea name="message" placeholder="Project details..."></textarea>
+      <button class="cta-btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <div style="display:flex; align-items:center; gap:12px">
+      <span class="logo-circle" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.9L18.18 22 12 18.77 5.82 22 7 14.17l-5-4.9 6.91-1.01L12 2z"/></svg></span>
+      <span>© <span id="year"></span> Danish. All rights reserved.</span>
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="GitHub">GH</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Instagram">IG</a>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Theme Toggle (saves preference) ======
+    const body = document.body;
+    const themeBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme');
+    if (stored === 'light') body.classList.add('light');
+    themeBtn.textContent = body.classList.contains('light') ? '🌞' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      body.classList.toggle('light');
+      const light = body.classList.contains('light');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+      themeBtn.textContent = light ? '🌞' : '🌙';
+    });
+
+    // ====== Mobile Menu ======
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+    });
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.style.display = 'none'));
+
+    // ====== Card hover glow ======
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      })
+    });
+
+    // ====== Reveal on scroll ======
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(el=>{
+        if (el.isIntersecting){
+          el.target.classList.add('visible');
+          io.unobserve(el.target);
+        }
+      })
+    }, {threshold: 0.18});
+    document.querySelectorAll('[data-reveal]').forEach(el=> io.observe(el));
+
+    // ====== Testimonials slider ======
+    const slides = document.getElementById('slides');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    let idx = 0;
+    function go(i){
+      idx = i; if (idx < 0) idx = 0; if (idx > 2) idx = 2;
+      slides.style.transform = `translateX(${-idx * 100}%)`;
+      dots.forEach((d, j)=> d.classList.toggle('active', j === idx));
+    }
+    dots.forEach((d, i)=> d.addEventListener('click', ()=> go(i)));
+    setInterval(()=> go((idx + 1) % 3), 5000);
+
+    // ====== Year ======
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
